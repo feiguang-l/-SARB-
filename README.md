@@ -4,8 +4,6 @@
 
 课程作业代码：**面向部分标签多标签图像识别的改进 SARB 框架**。在 SARB（Semantic-Aware Representation Blending, AAAI 2022）的基础上，用 **自适应高斯混合模型（GMM）** 替代 K-Means 提取类别原型，并引入适配部分标签的 **Partial-SupCon** 监督对比损失。
 
-> 仅用于《人工智能》选修课期末课程报告提交，不投稿、不发表。
-
 ## 1. 方法要点
 
 - **基线 SARB**：ResNet-101 提取空间特征 → 类别语义解耦（类别注意力）→ 门控图网络（类别共现图）→ 逐类别分类；训练时使用 ILRB（实例级表示混合）与 PLRB（原型级表示混合）补全未知标签。
@@ -142,4 +140,3 @@ checkpoints/                轻量演示权重 demo_lightweight.pth（mini 子�
 
 - 语义解耦中的类别嵌入采用可学习参数，默认不依赖外部 GloVe / `vectors.npy`，便于仓库自包含；如需要严格对齐原论文，可将 `SemanticDecoupling.class_embedding` 替换为加载词向量矩阵后固定。
 - 主实验默认 `--backbone resnet101`，只解冻 `layer4` 与新增模块；若显存有限，可将骨干换为 ResNet-50，或减小 `--imageSize` / `--batchSize`。
-- 代码只提供算法实验逻辑：数据集加载、模型、损失、训练、评估与单图推理；仓库不包含任何视频生成或录屏代码。
